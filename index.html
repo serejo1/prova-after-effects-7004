@@ -18,11 +18,16 @@
     .turma{display:inline-block;padding:.22rem .63rem;border:1px solid #493571;border-radius:999px;background:#251c39;color:var(--accent);font-size:.72rem;font-weight:750;letter-spacing:.09em}
     h1{font-size:clamp(1.55rem,5vw,2.05rem);line-height:1.12;letter-spacing:-.025em;margin:.5rem 0 .35rem}
     p{margin:.3rem 0;color:var(--muted)}
+    .viewport{container-type:inline-size}
     .form{border:1px solid var(--border);border-radius:1rem;overflow:hidden;background:#f0ebf8}
     iframe{display:block;width:100%;height:76vh;height:76svh;min-height:23rem;border:0;color-scheme:light}
-    footer{padding:.75rem .25rem 0;color:var(--muted);font-size:.91rem}
+    .alternativa{margin:.65rem 0 0;font-size:.89rem}
     a{color:var(--accent);text-decoration:underline;text-underline-offset:.18em}
     a:focus-visible,iframe:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    @container (width < 456px){
+      .form{height:max(23rem,76svh)}
+      iframe{--fit:calc((100cqw - 2px) / 456px);width:456px;height:calc(max(23rem,76svh) / var(--fit));transform:scale(var(--fit));transform-origin:0 0}
+    }
     @media(max-width:480px){main{padding-top:.9rem}.signature{margin-bottom:.55rem}header{margin-bottom:.75rem}.form{border-radius:.7rem}}
   </style>
 </head>
@@ -33,11 +38,11 @@
       <span class="turma">TURMA 7004</span>
       <h1>Prova final de After Effects</h1>
       <p>30 questões. Marque apenas uma alternativa por questão.</p>
+      <p class="alternativa">Não precisa fazer login. Se a prova não carregar, <a href="https://docs.google.com/forms/d/e/1FAIpQLSfR1x4wiaTK4aJiEAkn7mZEQOlYlVCz0Oel6lMu2OsiEdT2gA/viewform?hl=pt-BR">abra direto no Google Forms</a>.</p>
     </header>
-    <div class="form">
-      <iframe title="Prova final da turma 7004: nome e questões" src="https://docs.google.com/forms/d/e/1FAIpQLSfR1x4wiaTK4aJiEAkn7mZEQOlYlVCz0Oel6lMu2OsiEdT2gA/viewform?embedded=true"></iframe>
-    </div>
-    <footer>Se a prova não carregar nesta página, <a href="https://docs.google.com/forms/d/e/1FAIpQLSfR1x4wiaTK4aJiEAkn7mZEQOlYlVCz0Oel6lMu2OsiEdT2gA/viewform">abra direto no Google Forms</a>.</footer>
+    <div class="viewport"><div class="form">
+      <iframe title="Prova final da turma 7004: nome e questões" src="https://docs.google.com/forms/d/e/1FAIpQLSfR1x4wiaTK4aJiEAkn7mZEQOlYlVCz0Oel6lMu2OsiEdT2gA/viewform?embedded=true&amp;hl=pt-BR"></iframe>
+    </div></div>
   </main>
 </body>
 </html>
